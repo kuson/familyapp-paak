@@ -1,6 +1,76 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming soon</title></head>
-<body style="font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0">
-<h1>paak's app is coming soon</h1></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1338">
+<title>Paki</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topL">
+    <img id="actP" alt="">
+    <div class="who">
+      <div id="actName"></div>
+      <div class="bar hp"><i id="hpFill"></i><span id="hpTxt"></span></div>
+      <div class="bar en"><i id="enFill"></i></div>
+    </div>
+  </div>
+  <div id="tracker"></div>
+  <div id="topR">
+    <button id="gems" data-panel="pull" aria-label="Gems"></button>
+    <button class="mb" data-panel="pull"><b>✦</b><span>Pull</span></button>
+    <button class="mb" data-panel="team"><b>☻</b><span>Team</span></button>
+    <button class="mb" data-panel="quests"><b>❖</b><span>Quests</span></button>
+    <button class="mb" data-panel="map"><b>◈</b><span>Map</span></button>
+    <button class="mb" data-panel="settings"><b>⚙</b><span>Menu</span></button>
+  </div>
+  <div id="bossBar" class="hidden"><div id="bossName"></div><div class="bar boss"><i id="bossFill"></i></div></div>
+  <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
+  <div id="party"></div>
+  <div id="actions">
+    <button id="bDash" class="ab">Dash</button>
+    <button id="bSkill" class="ab">Skill</button>
+    <button id="bBurst" class="ab">Burst</button>
+    <button id="bAtk" class="ab big">Attack</button>
+  </div>
+  <button id="btnTalk" class="hidden">Talk</button>
+  <div id="toasts"></div>
+</div>
+
+<div id="title" class="screen">
+  <div class="stars"></div>
+  <h1 class="logo">PAKI</h1>
+  <p class="tag">A world of fading glimmer. Bring back the light.</p>
+  <button id="btnContinue" class="btn glow hidden">Continue</button>
+  <button id="btnNew" class="btn glow">New Game</button>
+  <p class="tiny">An original fan-made style game. All gems are earned by playing. No real money, ever.</p>
+</div>
+
+<div id="select" class="screen hidden">
+  <h2>Choose your main character</h2>
+  <p class="tag">Twins of the Dawn. The one you do not choose will join you soon.</p>
+  <div id="pick"></div>
+</div>
+
+<div id="panel" class="overlay hidden">
+  <div class="sheet">
+    <header><h2 id="panelTitle"></h2><button id="panelClose" aria-label="Close">✕</button></header>
+    <div id="panelBody"></div>
+  </div>
+</div>
+
+<div id="dialog" class="hidden">
+  <img id="dlgP" alt="">
+  <div class="dlgBox"><b id="dlgWho"></b><p id="dlgText"></p><small>Tap to continue</small></div>
+</div>
+
+<div id="pullFx" class="overlay hidden"></div>
+<div id="flash"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
